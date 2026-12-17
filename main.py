@@ -1,17 +1,18 @@
-"""Cron Job Confessions: one line to /output/entry.txt."""
-import os
+"""Cron Job Confessions entry: writes one confession line."""
+from pathlib import Path
 
-LINE = (
+CONFESSION = (
     "Sorry — I read 'monthly' in dog years, so I checked in "
     "every minute to make sure the month was okay."
 )
 
 
 def main() -> None:
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w", encoding="utf-8") as fh:
-        fh.write(LINE + "\n")
-    print(LINE)
+    out = Path("/output")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "entry.txt").write_text(CONFESSION + "\n", encoding="utf-8")
+    print(CONFESSION)
+    return 0
 
 
 if __name__ == "__main__":
